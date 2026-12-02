@@ -67,3 +67,21 @@ def test_speaker_delta_pairs_chips():
         assert len(df) == 1 and df.n.iloc[0] == 140
         assert abs(df.delta.iloc[0] - 1.0) < 1e-3 and df.se_paired.iloc[0] < 1e-3
         assert len(S.speaker_delta(run, "random", "A", "B", min_scored=141)) == 0
+
+
+def _verdict_tables(main, f20=None):
+    cols = ["scheme", "comparison", "delta", "lo", "hi", "p_holm"]
+    stats = pd.DataFrame([("random", "D-lang - D-cent", *main), ("blocked", "D-lang - D-cent", 0.5, 0.4, 0.6, 0.001)], columns=cols)
+    lc = pd.DataFrame([("random_f20", "D-lang - D-cent", *f20)] if f20 else [], columns=cols)
+    return stats, lc
+
+
+def test_d4_verdict_rules():
+    sig_pos, sig_neg, ns = (0.02, 0.01, 0.03, 0.004), (-0.02, -0.03, -0.01, 0.004), (0.01, -0.01, 0.03, 0.30)
+    assert S.d4_verdict(*_verdict_tables(sig_pos)) == "H1 supported"
+    assert S.d4_verdict(*_verdict_tables(sig_neg)) == "consistent with H3"
+    assert S.d4_verdict(*_verdict_tables(ns, sig_pos)) == "weaker H1 (20% learning curve only)"
+    assert S.d4_verdict(*_verdict_tables(ns, sig_neg)) == "no evidence for H1"
+    assert S.d4_verdict(*_verdict_tables(ns)) == "no evidence for H1"
+    # CI excludes 0 but Holm p not < .05 -> not significant (blocked row must be ignored)
+    assert S.d4_verdict(*_verdict_tables((0.02, 0.001, 0.04, 0.06))) == "no evidence for H1"

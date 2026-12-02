@@ -96,3 +96,30 @@ def compare(run_dir, tag, pairs, n_boot=10000, n_perm=10000, seed=0, min_scored=
     out = pd.DataFrame(rows)
     out["p_holm"] = holm(out.p)
     return out
+
+
+def _row(df, scheme, comparison="D-lang - D-cent"):
+    r = df[(df.scheme == scheme) & (df.comparison == comparison)]
+    return None if r.empty else r.iloc[0]
+
+
+def d4_verdict(stats, lc) -> str:
+    """Apply the D4 decision rule (docs/2026-12-02-design-decisions.md) to the
+    main test (random CV, D-lang - D-cent) and the learning-curve 20% point.
+
+    Significant = 95% CI excludes 0 AND Holm-adjusted p < .05.
+    Returns exactly one of:
+      "H1 supported", "weaker H1 (20% learning curve only)",
+      "no evidence for H1", "consistent with H3".
+    """
+    main = _row(stats, "random")
+    f20 = _row(lc, "random_f20") if len(lc) else None
+
+    def sig(r):
+        return r is not None and (r.lo > 0 or r.hi < 0) and r.p_holm < 0.05
+
+    if sig(main):
+        return "H1 supported" if main.delta > 0 else "consistent with H3"
+    if sig(f20) and f20.delta > 0:
+        return "weaker H1 (20% learning curve only)"
+    return "no evidence for H1"

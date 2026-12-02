@@ -42,6 +42,10 @@ def load_grids(path=None) -> M.Grids:
     return M.Grids(**{k: np.array(g[k], float) for k in ("sigma", "h", "lam", "s", "eps")})
 
 
+def _grids_dict(g):
+    return {k: [float(v) for v in getattr(g, k)] for k in ("sigma", "h", "lam", "s", "eps")}
+
+
 def _init(grids):
     sps, chips, _ = M.build_speakers()
     terms = load_terms()
@@ -90,17 +94,19 @@ def main(argv=None):
         ap.error(f"unknown scheme tags {bad}")
     if a.models == "all" and any(TAGS[t][1] is not None for t in tags):
         ap.error("learning-curve tags need an explicit --models list (E3: main-test pair only)")
-    grids = load_grids(a.grids)
+    out = Path(a.out)
+    own = out / "grids.json"
+    grids = load_grids(a.grids if a.grids or not own.exists() else own)
+    if own.exists() and _grids_dict(load_grids(own)) != _grids_dict(grids):
+        ap.error(f"{own} holds different grids; use a new --out or pass no --grids to resume")
     names = list(M.make_specs(grids)) + [REF]
     models = names if a.models == "all" else a.models.split(",")
     unknown = [m for m in models if m not in names]
     if unknown:
         ap.error(f"unknown models {unknown}")
 
-    out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "grids.json").write_text(json.dumps(
-        {k: getattr(grids, k).tolist() for k in ("sigma", "h", "lam", "s", "eps")}, indent=1))
+    own.write_text(json.dumps(_grids_dict(grids), indent=1))
 
     sps, _, _ = M.build_speakers()
     keys = _sample(a.sample, sps)

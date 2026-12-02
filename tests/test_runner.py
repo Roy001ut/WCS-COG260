@@ -62,3 +62,24 @@ def test_lc_requires_models():
             assert e.code != 0
             return
         raise AssertionError("expected an error")
+
+
+def test_resume_refuses_other_grids():
+    with tempfile.TemporaryDirectory() as d:
+        sps, d = _setup(d)
+        run_cv.main(_args(d, "G-cent"))
+        g = json.loads((d / "g.json").read_text())
+        g["sigma"] = [5.0, 50.0]
+        (d / "g2.json").write_text(json.dumps(g))
+        args = _args(d, "G-cent")
+        args[args.index("--grids") + 1] = str(d / "g2.json")
+        try:
+            run_cv.main(args)
+        except SystemExit as e:
+            assert e.code != 0
+        else:
+            raise AssertionError("expected refusal")
+        # without --grids, the run folder's own grids are reused
+        no_g = _args(d, "G-cent")[:-2]
+        run_cv.main(no_g)
+        assert json.loads((d / "run" / "grids.json").read_text())["sigma"] == [8.0, 20.0]

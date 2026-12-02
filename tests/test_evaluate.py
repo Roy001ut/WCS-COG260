@@ -93,3 +93,24 @@ def test_blocked_train_share_raises():
     except ValueError:
         return
     raise AssertionError("expected ValueError")
+
+
+def _fold_without_inner_val():
+    """A real (speaker, blocked fold) where test chips pass the >=3 rule but no
+    inner validation chip does."""
+    chips = speakers()[1]
+    for sp in speakers()[0]:
+        labels = CV.outer_folds(sp, "blocked", chips)
+        ids = np.unique(labels)
+        for fi, f in enumerate(ids):
+            train = labels != f
+            ok = ~train & (np.bincount(sp.y[train], minlength=len(sp.words))[sp.y] >= M.MIN_TRAIN)
+            if ok.any() and not CV.inner_splits(sp, train, "blocked", f, chips, 0):
+                return sp, fi
+    raise AssertionError("no such fold found")
+
+
+def test_fold_without_inner_val_is_unscored():
+    sp, fi = _fold_without_inner_val()
+    res = CV.evaluate(sp, "blocked", speakers()[1], _specs(("G-cent",)), SMALL.eps)
+    assert not res["scored"][res["fold"] == fi].any()

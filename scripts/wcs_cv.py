@@ -90,6 +90,23 @@ def _lapsed_sum(pv, eps_grid, K):
                         np.log(eps_grid / K)[None]).sum(0)
 
 
+def inner_splits(sp, train_mask, scheme, outer_label, chips, seed):
+    """[(inner train idx, inner validation idx)] for the inner folds that have
+    at least one validation chip whose word keeps >= MIN_TRAIN inner training
+    chips. Shared by every model, so all models are selected on the same chips."""
+    y, K = sp.y, len(sp.words)
+    tr_idx = np.flatnonzero(train_mask)
+    inner = inner_folds(sp, train_mask, scheme, outer_label, chips, seed)
+    splits = []
+    for j in range(N_INNER):
+        itr, iva = tr_idx[inner != j], tr_idx[inner == j]
+        nin = np.bincount(y[itr], minlength=K)
+        iva = iva[nin[y[iva]] >= M.MIN_TRAIN]
+        if len(iva):
+            splits.append((itr, iva))
+    return splits
+
+
 def evaluate(sp, scheme, chips, specs, eps_grid, seed=0, train_share=None,
              counts=None, own_terms=None):
     """Nested CV for one speaker. See the plan, Task 3, for the returned arrays.
@@ -123,16 +140,10 @@ def evaluate(sp, scheme, chips, specs, eps_grid, seed=0, train_share=None,
             train = subsample_train(y, train, round(train_share * n), seed * 1000 + fi)
         ntr = np.bincount(y[train], minlength=K)
         ok = test & (ntr[y] >= M.MIN_TRAIN)
+        splits = inner_splits(sp, train, scheme, f, chips, seed)
+        if not splits:              # nothing to select on: leave the fold unscored
+            ok[:] = False
         res["scored"] |= ok
-        tr_idx = np.flatnonzero(train)
-        inner = inner_folds(sp, train, scheme, f, chips, seed)
-        splits = []
-        for j in range(N_INNER):
-            itr, iva = tr_idx[inner != j], tr_idx[inner == j]
-            nin = np.bincount(y[itr], minlength=K)
-            iva = iva[nin[y[iva]] >= M.MIN_TRAIN]
-            if len(iva):
-                splits.append((itr, iva))
         for m, spec in specs.items():
             inn = res[f"{m}|inner"][fi]
             for ti, th in enumerate(spec.grid):

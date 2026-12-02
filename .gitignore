@@ -1,0 +1,11 @@
+.venv/
+data/
+outputs/cv/
+backups/
+scripts.zip
+proposal$f.pdf
+course_material/
+__pycache__/
+.ipynb_checkpoints/
+*.tmp.npz
+.superpowers/

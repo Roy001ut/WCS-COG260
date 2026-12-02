@@ -1,0 +1,111 @@
+lnum,name,location,iso,confidence,ISO639P3code,Name,Latitude,Longitude,Family_ID,Glottocode,wcs_grue,abslat
+1,Abidji,Ivory Coast,abi,high,abi,Abidji,5.65656,-4.58421,atla1278,abid1235,0.36,5.65656
+2,Agarabi,Papua New Guinea,agd,high,agd,Agarabi,-6.20604,145.917,nucl1709,agar1252,0.2608695652173913,6.20604
+3,Casiguran Agta,Philippines,dgc,high,dgc,Casiguran-Nagtipunan Agta,16.2176,121.878,aust1307,casi1235,0.13043478260869565,16.2176
+4,Aguacateco,Guatemala,agu,high,agu,Aguacateco,15.3307,-91.3153,maya1287,agua1252,0.2571428571428571,15.3307
+5,Amarakaeri,Peru,amr,high,amr,Amarakaeri,-12.4931,-70.5533,hara1260,amar1274,0.5,12.4931
+6,Ampeeli,Papua New Guinea,apz,high,apz,Safeyoka,-7.05417,146.09,anga1289,safe1240,0.2962962962962963,7.05417
+7,Amuzgo,,amu,low,amu,Guerrero Amuzgo,16.77226,-98.18953,otom1299,guer1243,0.0,16.77226
+8,Angaatiha,Papua New Guinea,agm,high,agm,Angaataha,-7.15012,146.352,anga1289,anga1290,0.4,7.15012
+9,Apinaye,Brazil,apn,high,apn,Apinayé,-6.10774,-47.6315,nucl1710,apin1244,0.7931034482758621,6.10774
+10,Arabela,Peru,arl,high,arl,Arabela,-1.96126,-75.0612,zapa1251,arab1268,0.72,1.96126
+11,Bahinemo,Papua New Guinea,bjh,high,bjh,Bahinemo,-4.55527,142.832,sepi1257,bahi1254,0.36,4.55527
+12,Bauzi,,bvz,high,bvz,Bauzi,-2.44717,137.629,geel1240,bauz1241,0.72,2.44717
+13,Berik,Indonesia,bkl,high,bkl,Berik,-2.26904,138.866,toro1256,beri1254,0.44,2.26904
+14,Bete,,bev,low,bev,Daloa Bété,6.69281,-6.63944,krua1234,dalo1238,0.68,6.69281
+15,Bhili,India,bhb,high,bhb,Bhili,20.85,73.9592,indo1319,bhil1251,0.76,20.85
+16,Buglere,,sab,high,sab,Buglere,8.57695,-81.25648,chib1249,bugl1243,0.44,8.57695
+17,Cakchiquel,Guatemala,cak,high,cak,Kaqchikel,14.4662,-90.9881,maya1287,kaqc1270,0.1,14.4662
+18,Ucayali Campa,Peru,cpb,high,cpb,Ucayali-Yurúa Ashéninka,-9.49424,-73.1836,araw1281,ucay1237,0.28,9.49424
+19,Camsa,,kbh,high,kbh,Camsá,1.14537,-76.8931,,cams1241,0.0,1.14537
+20,Candoshi,,cbu,high,cbu,Candoshi-Shapra,-4.23835,-76.9347,,cand1248,0.45454545454545453,4.23835
+21,Cavine{\x96}a,,cav,high,cav,Cavineña,-13.3544,-66.6277,pano1259,cavi1250,0.92,13.3544
+22,Cayapa,Ecuador,cbi,high,cbi,Cha'palaa,0.71489,-79.0508,barb1265,chac1249,0.76,0.71489
+23,Ch{\x87}cobo,,cao,high,cao,Chácobo,-12.133,-66.7164,pano1259,chac1251,0.76,12.133
+24,Chavacano,,cbk,high,cbk,Chavacano,7.435034,122.18849,indo1319,chav1241,0.0,7.435034
+25,Chayahuita,,cbt,high,cbt,Shawi,-5.63764,-76.8252,cahu1265,chay1248,1.0,5.63764
+26,Chinanteco,Mexico,chj,low,chj,Ojitlán Chinantec,18.075,-96.3369,otom1299,ojit1237,0.43478260869565216,18.075
+27,Chiquitano,Bolivia,cax,high,cax,Lomeriano-Ignaciano Chiquitano,-16.769554,-61.817795,chiq1253,chiq1248,0.08333333333333333,16.769554
+28,Chumburu,,ncu,high,ncu,Chumburung,8.15211,-0.2755,atla1278,chum1261,0.12,8.15211
+29,Cof{\x87}n,,con,high,con,Cofán,0.276675,-77.0643,,cofa1242,1.0,0.276675
+30,Colorado,,cof,high,cof,Tsafiki,-0.21181,-79.2347,barb1265,colo1256,0.56,0.21181
+31,Eastern Cree,Canada,crl,low,crl,Northern East Cree,55.1928,-77.7505,algi1248,nort1552,0.25,55.1928
+32,Culina,"Peru, Brazil",cul,high,cul,Culina,-8.55268,-70.6648,araw1282,culi1244,0.7083333333333334,8.55268
+33,Didinga,,did,high,did,Didinga,4.21489,33.6869,surm1244,didi1258,0.96,4.21489
+34,Djuka,,djk,high,djk,Aukan,4.3126,-54.6419,indo1319,ndyu1242,0.28,4.3126
+35,Dyimini,,dyi,high,dyi,Djimini Senoufo,8.36279,-4.45627,atla1278,djim1235,0.16,8.36279
+36,Ejagam,,etu,high,etu,Ejagham,5.54442,8.90959,atla1278,ejag1239,1.0,5.54442
+37,Ese Ejja,Bolivia,ese,high,ese,Ese Ejja,-11.7268,-67.515,pano1259,esee1248,0.72,11.7268
+38,Carib,Guatemala,cab,high,cab,Garifuna,15.3529,-86.9091,araw1281,gari1256,0.03571428571428571,15.3529
+39,Guahibo,Colombia,guh,high,guh,Sikuani,5.81736,-68.9839,guah1252,guah1255,0.2,5.81736
+40,Guambiano,,gum,high,gum,Guambiano,2.55849,-76.582,barb1265,guam1248,0.2692307692307692,2.55849
+41,Guarijio,Mexico,var,high,var,Huarijio,27.8685,-108.437,utoa1244,huar1255,1.0,27.8685
+42,Ng{\x8A}bere,Panama,gym,high,gym,Ngäbere,8.8251,-82.3911,chib1249,ngab1239,0.4,8.8251
+43,Gunu,Cameroon,yas,low,yas,Nugunu (Cameroon),4.63103,11.1837,atla1278,nugu1242,0.3333333333333333,4.63103
+44,Halbi,India,hlb,high,hlb,Halbi,20.3081,81.3742,indo1319,halb1244,0.36,20.3081
+45,Huasteco,,hus,high,hus,Huastec,21.6153,-98.5028,maya1287,huas1242,0.56,21.6153
+46,Huave,Mexico,huv,high,huv,San Mateo del Mar Huave,16.2129,-95.0077,huav1256,sanm1287,0.0,16.2129
+47,Iduna,,viv,high,viv,Iduna,-9.34361,150.24,aust1307,idun1242,0.52,9.34361
+48,Ifugao,PHILIPPINES,ifa,low,ifa,Amganad Ifugao,16.9016,121.042,aust1307,amga1235,0.25,16.9016
+49,Sepik Iwam,Papua New Guinea,iws,high,iws,Sepik Iwam,-4.30928,142.117,sepi1257,sepi1255,0.48,4.30928
+50,Jicaque,,jic,high,jic,Tol,14.6686,-87.0372,jica1245,toll1241,1.0,14.6686
+51,Kalam,,kmh,high,kmh,Kalam,-5.25216,144.585,nucl1709,kala1397,0.2,5.25216
+52,Kamano-Kafe,,kbq,high,kbq,Kamano,-6.25829,145.728,nucl1709,kama1370,0.04,6.25829
+53,Karaja,,kpj,high,kpj,Karajá,-11.1881,-50.3492,nucl1710,kara1500,0.9473684210526315,11.1881
+54,Kemtuik,Indonesia,kmt,high,kmt,Kemtuik,-2.64894,140.372,nimb1257,kemt1242,0.3,2.64894
+55,Kokoni,,kex,low,kex,Kukna,20.5657,73.5713,book1242,kukn1238,0.2,20.5657
+56,Konkomba,Ghana,xon,high,xon,Konkomba,9.82224,0.2783,atla1278,konk1269,0.68,9.82224
+57,Kriol,,rop,high,rop,Kriol,-18.135,137.669,indo1319,krio1252,0.08,18.135
+58,Kuku-Yalanji,,gvn,high,gvn,Kuku-Yalanji,-16.0036,145.188,pama1250,kuku1273,0.5789473684210527,16.0036
+59,Long-haired Kuna,Panama,cuk,low,cuk,San Blas Kuna,9.15686,-78.3075,chib1249,sanb1242,0.7619047619047619,9.15686
+60,Kwerba,,kwe,high,kwe,Kwerba,-2.2137,138.486,kwer1242,nucl1595,0.52,2.2137
+61,Lele,CHAD,lln,high,lln,Lele (Chad),9.158,15.81149,afro1255,lele1276,0.7,9.158
+62,Mampruli,Ghana,maw,high,maw,Mampruli,10.3884,-0.74675,atla1278,mamp1244,0.20833333333333334,10.3884
+63,Maring,Papua New Guinea,mbw,high,mbw,Maring,-5.44015,144.642,nucl1709,mari1435,0.44,5.44015
+64,Martu Wangka,,mpj,high,mpj,Martu Wangka,-23.350911655789,123.66842240336,pama1250,mart1256,0.12,23.350911655789
+65,Mawchi,,mke,high,mke,Mawchi,21.5724,73.9956,indo1319,mawc1242,0.76,21.5724
+66,Mayoruna,,mcf,high,mcf,Matsés,-5.73914,-72.6281,pano1259,mats1244,0.96,5.73914
+67,Mazahua,,maz,high,maz,Central Mazahua,19.7357,-100.018,otom1299,cent2144,0.08,19.7357
+68,Mazateco,,mau,low,mau,Huautla Mazatec,18.2556,-96.724,otom1299,huau1238,0.4,18.2556
+69,Menye,Papua New Guinea,mcr,high,mcr,Menya,-7.17425,146.071,anga1289,meny1245,0.7916666666666666,7.17425
+70,Micmac,,mic,high,mic,Mi'kmaq,46.0,-64.0,algi1248,mikm1235,0.13636363636363635,46.0
+71,Mikasuki,U S A,mik,high,mik,Mikasuki,31.5,-84.0,musk1252,mika1239,0.68,31.5
+72,Mixteco,,mig,low,mig,San Miguel El Grande Mixtec,17.046881,-97.622482,otom1299,sanm1295,0.64,17.046881
+73,Mundu,,muh,high,muh,Mündü,4.22755,29.9967,atla1278,mund1326,0.7777777777777778,4.22755
+74,M{\x9C}ra Pirah{\x8B},,myp,high,myp,Pirahã,-6.77713,-61.8167,,pira1253,0.92,6.77713
+75,Murle,,mur,high,mur,Murle,6.69756,33.988,surm1244,murl1244,0.84,6.69756
+76,Murinbata,,mwf,high,mwf,Murriny Patha,-14.74852,129.70152,sout2772,murr1258,0.24,14.74852
+77,Nafaanra,,nfr,high,nfr,Nafanan,8.00522,-2.51001,atla1278,nafa1258,0.9655172413793104,8.00522
+78,N{\x87}huatl,,ngu,low,ngu,Central Guerrero Nahuatl,17.8583,-99.0023,utoa1244,guer1241,0.0,17.8583
+79,Ocaina,,oca,high,oca,Ocaina,-2.159,-72.1422,huit1251,ocai1244,0.8,2.159
+80,Papago,,ood,high,ood,Tohono O'odham,31.7973,-111.995,utoa1244,toho1245,0.92,31.7973
+81,Patep,,ptp,high,ptp,Patep,-6.91988,146.639,aust1307,pate1247,0.3181818181818182,6.91988
+82,Paya,,pay,high,pay,Pech,15.8033,-85.558,chib1249,pech1241,0.65,15.8033
+83,Podopa,,ppo,high,ppo,Folopa,-6.86321,144.458,tebe1251,folo1238,0.5714285714285714,6.86321
+84,Saramaccan,,srm,high,srm,Saramaccan,4.54729,-54.0238,indo1319,sara1340,0.375,4.54729
+85,Seri,,sei,high,sei,Seri,28.9877,-112.384,,seri1257,1.0,28.9877
+86,Shipibo,Peru,shp,high,shp,Shipibo-Conibo,-7.17105,-74.8219,pano1259,ship1254,0.64,7.17105
+87,Sirion{\x97},,srq,high,srq,Sirionó,-15.5298,-63.9688,tupi1275,siri1273,0.5416666666666666,15.5298
+88,Slave,Canada,den,low,den,Slave,61.6897,-121.35849999999999,atha1245,slav1253,0.13043478260869565,61.6897
+89,Sursurunga,,sgz,high,sgz,Sursurunga,-3.99078,152.768,aust1307,surs1246,0.88,3.99078
+90,Tabla,,tnm,high,tnm,Tabla,-2.45368,140.396,sent1261,tabl1243,0.88,2.45368
+91,Tacana,Bolivia,tna,high,tna,Tacana,-13.39249,-68.04056,pano1259,taca1256,0.5,13.39249
+92,Central Tarahumara,Mexico,tar,high,tar,Central Tarahumara,27.5648,-107.154,utoa1244,cent2131,0.875,27.5648
+93,W. Tarahumara,Mexico,tac,high,tac,Western Tarahumara,27.3512,-108.0559,utoa1244,lowl1265,1.0,27.3512
+94,Tboli,,tbl,high,tbl,Tboli,6.20377,124.538,aust1307,tbol1240,0.52,6.20377
+95,Teribe,,tfr,high,tfr,Teribe,9.067,-82.9631,chib1249,teri1250,0.19230769230769232,9.067
+96,Ticuna,,tca,high,tca,Ticuna,-3.66289,-69.8723,ticu1244,ticu1245,1.0,3.66289
+97,Tifal,Papua N. Guinea,tif,high,tif,Tifal,-5.03899,141.293,nucl1709,tifa1245,0.52,5.03899
+98,Tlapaneco,,tcf,low,tcf,Malinaltepec Me'phaa,17.2122,-98.6322,otom1299,mali1285,0.76,17.2122
+99,Tucano,Colombia,tuo,high,tuo,Tucano,0.579755,-69.5763,tuca1253,tuca1252,1.0,0.579755
+100,Vagla,,vag,high,vag,Vagla,9.33848,-2.31333,atla1278,vagl1239,0.24,9.33848
+101,Vasavi,,vas,high,vas,Vasavi,21.3624,73.8652,indo1319,vasa1239,0.32,21.3624
+102,Waorani,,auc,high,auc,Waorani,-1.12312,-76.683,,waor1240,0.76,1.12312
+103,Walpiri,,wbp,high,wbp,Warlpiri,-20.1008,131.05,pama1250,warl1254,0.2608695652173913,20.1008
+104,Wobe,,wob,high,wob,Wobe-Wè Northern,7.40391,-7.24617,krua1234,weno1238,0.96,7.40391
+105,Yacouba,,dnj,high,dnj,Nuclear Dan,7.27,-8.15,mand1469,nucl1770,0.9259259259259259,7.27
+106,Yakan,,yka,high,yka,Yakan,6.531023,122.021729,aust1307,yaka1277,0.0,6.531023
+107,Yaminahua,Peru,yaa,high,yaa,Yaminahua,-9.8846,-71.5964,pano1259,yami1256,0.7272727272727273,9.8846
+108,Yucuna,Colombia,ycn,high,ycn,Yucuna,-0.76075,-71.0033,araw1281,yucu1253,0.84,0.76075
+109,Yupik,,esu,low,esu,Central Alaskan Yupik,60.3062,-161.486,eski1264,cent2127,0.76,60.3062
+110,Zapoteco,,zai,low,zai,Isthmus Zapotec,16.4548,-94.8444,otom1299,isth1244,0.64,16.4548

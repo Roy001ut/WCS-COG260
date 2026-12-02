@@ -70,3 +70,9 @@ def test_subsample_deterministic():
     a = CV.subsample_train(sp.y, train, 60, seed=7)
     b = CV.subsample_train(sp.y, train, 60, seed=7)
     assert (a == b).all()
+
+
+def test_subsample_target_below_word_count():
+    y = np.array([0, 1, 1])
+    keep = CV.subsample_train(y, np.ones(3, bool), 1, seed=0)
+    assert keep.sum() == 2 and set(y[keep]) == {0, 1}

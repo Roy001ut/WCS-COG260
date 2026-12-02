@@ -102,3 +102,8 @@
 ### D5. 主切法：random 为主，blocked 作次要结果（Roy 2026-12-02 选 A）
 
 - D4 的判决规则以 random 5 折的结果为准。blocked 10 折同样报告，回答"最佳样例能否帮助外推到没见过的颜色区域"，不改变主结论。
+
+### D6. Holm 校正：proposal 的 4 个比较为一组（Roy 2026-12-02 选 A）
+
+- 一组：D-lang − D-cent（主）、D-focus − D-cent、G-cent − E-kde、D-0 − E-kde。random、blocked 各自一组。
+- 学习曲线另成一组（见 D4）。

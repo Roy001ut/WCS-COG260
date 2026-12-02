@@ -1,6 +1,6 @@
 .venv/
 data/
-outputs/cv/
+outputs/cv/*
 backups/
 scripts.zip
 proposal$f.pdf
@@ -9,3 +9,4 @@ __pycache__/
 .ipynb_checkpoints/
 *.tmp.npz
 .superpowers/
+!outputs/cv/grids.json

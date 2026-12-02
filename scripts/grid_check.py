@@ -14,6 +14,16 @@ sys.path.insert(0, str(Path(__file__).parent))
 import wcs_store as ST  # noqa: E402
 
 THRESHOLD = 0.05
+EPS_FLOOR = 1e-5
+
+
+def _is_off(name, end, v):
+    """Ends that mean "this part switched off": s = 0 (target model = D-0) and
+    the eps floor (lapse effectively off; going lower only lowered held-out
+    scores on the pilot, grid_tune_1)."""
+    if end != "low":
+        return False
+    return (name == "s" and v <= 1e-12) or (name == "eps" and v <= EPS_FLOOR * (1 + 1e-9))
 
 
 def _params(model):
@@ -52,7 +62,7 @@ def boundary_report(run_dir, scheme_tag) -> pd.DataFrame:
                 rows.append({"scheme": scheme_tag, "model": model, "param": name, "end": end,
                              "value": v, "share": float(np.mean(np.isclose(vals, v))),
                              "n_choices": len(vals),
-                             "off_end": name == "s" and end == "low" and v == 0})
+                             "off_end": _is_off(name, end, v)})
     return pd.DataFrame(rows)
 
 

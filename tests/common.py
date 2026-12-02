@@ -7,7 +7,7 @@ import wcs_models as M
 @lru_cache(maxsize=1)
 def speakers():
     sps, chips, lab = M.build_speakers()
-    return sps, chips
+    return sps, chips, lab
 
 
 def speaker_where(pred):

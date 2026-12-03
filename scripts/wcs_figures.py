@@ -77,13 +77,13 @@ def main_stats(run=RUN, n=10000):
 
 
 def fig2(stats, lc, out=FIGS):
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.2), gridspec_kw={"width_ratios": [1, 1, 0.8]})
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.2), gridspec_kw={"width_ratios": [1, 1, 0.8], "wspace": 0.45})
     for ax, tag in zip(axes[:2], ("random", "blocked")):
         c = stats[stats.scheme == tag].reset_index(drop=True)
         y = np.arange(len(c))[::-1]
         ax.errorbar(c.delta, y, xerr=[c.delta - c.lo, c.hi - c.delta], fmt="o", capsize=3)
         ax.axvline(0, color="grey", lw=0.8)
-        ax.set_yticks(y, c.comparison)
+        ax.set_yticks(y, c.comparison if tag == "random" else [""] * len(c))
         ax.set_title(f"{tag} CV" + (" (primary)" if tag == "random" else ""), fontsize=10)
         ax.set_xlabel("language-level Δ (bits/chip), 95% CI")
     ax = axes[2]

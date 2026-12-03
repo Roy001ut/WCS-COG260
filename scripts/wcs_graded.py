@@ -71,7 +71,20 @@ def language_table(speakers, terms, lab) -> pd.DataFrame:
 def fit_mixed(df, slopes=False):
     re = "~ d_focus + d_boundary" if slopes else "~ 1"
     model = smf.mixedlm("entropy ~ d_focus + d_boundary", df, groups=df["lnum"], re_formula=re)
-    return model.fit(method="lbfgs")
+    # On the full WCS table each optimiser fails on one model: lbfgs reaches a
+    # degenerate point (llf=inf, NaN SE) for the intercept model, bfgs stops
+    # at the start values for the slope model. Keep healthy fits, best llf.
+    fits = []
+    for meth in ("bfgs", "lbfgs"):
+        try:
+            f = model.fit(method=meth)
+        except (np.linalg.LinAlgError, ValueError):
+            continue
+        if f.converged and np.isfinite(f.llf) and np.all(np.isfinite(f.bse_fe)):
+            fits.append(f)
+    if not fits:
+        raise RuntimeError("no optimiser gave a healthy mixed model fit")
+    return max(fits, key=lambda f: f.llf)
 
 
 def simulate_entropy_from(P_list, cnum_list, word_list, reps=100, seed=0) -> pd.Series:
